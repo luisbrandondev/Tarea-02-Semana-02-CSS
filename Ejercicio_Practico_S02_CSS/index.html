@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnalyticsPro - Dashboard Layout</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Archivo CSS externo -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <!-- Logo AnalyticsPro -->
+            <div class="brand">
+                <div class="brand-icon">
+                    <span class="icon-placeholder"><img src="imagenes/logo_empresa.png" alt="Logo"></span>
+                </div>
+                <span class="brand-name">AnalyticsPro</span>
+            </div>
+
+            <!-- Links de navegación con target apuntando al iframe -->
+            <nav>
+                <ul class="nav-list">
+                    <li class="nav-item active">
+                        <a href="paginas/resumen.html" target="contenido-frame">
+                            <span class="icon-placeholder"><i class="fa-solid fa-house"></i></span>
+                            Resumen
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="paginas/usuarios.html" target="contenido-frame">
+                            <span class="icon-placeholder"><i class="fa-solid fa-users"></i></span>
+                            Usuarios
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="paginas/proyectos.html" target="contenido-frame">
+                            <span class="icon-placeholder"><i class="fa-solid fa-folder-open"></i></span>
+                            Proyectos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="paginas/reportes.html" target="contenido-frame">
+                            <span class="icon-placeholder"><i class="fa-solid fa-file-invoice"></i></span>
+                            Reportes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="paginas/configuracion.html" target="contenido-frame">
+                            <span class="icon-placeholder"><i class="fa-solid fa-gear"></i></span>
+                            Configuración
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="paginas/ayuda.html" target="contenido-frame">
+                            <span class="icon-placeholder"><i class="fa-solid fa-circle-question"></i></span>
+                            Ayuda
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Perfil de usuario -->
+        <div class="user-profile">
+            <div class="avatar">
+                <img src="imagenes/usuario.jpg" alt="Foto usuario">
+            </div>
+            <div class="user-info">
+                <span class="user-name">Luis Laurente</span>
+                <span class="user-role">Administrador</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Contenido principal con iframe -->
+    <main class="main-content">
+        <iframe src="paginas/resumen.html" name="contenido-frame" class="main-iframe"></iframe>
+    </main>
+
+    <!-- Script simple para cambiar el botón activo -->
+    <script>
+        const links = document.querySelectorAll('.nav-list a');
+        links.forEach(link => {
+            link.addEventListener('click', function () {
+                document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+                this.parentElement.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+
+</html>
